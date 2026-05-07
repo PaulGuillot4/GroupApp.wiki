@@ -61,9 +61,7 @@ El acceso principal del cliente se realiza a través de un Gateway que centraliz
 
 ## 2.2 Diagrama Arquitectónico
 
-```text
-(Inserte aquí el diagrama arquitectónico)
-```
+<img width="1887" height="817" alt="image" src="https://github.com/user-attachments/assets/200ed870-d5ed-4c3b-ab5f-0ae2a79fbaea" />
 
 ---
 
