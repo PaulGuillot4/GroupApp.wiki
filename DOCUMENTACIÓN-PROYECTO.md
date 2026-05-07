@@ -1,42 +1,52 @@
-# Documentación del Proyecto – GroupsApp
+# Documentación del Proyecto – groupsapp-ms
 
 # Sección 1. Introducción
 
 ## 1.1 Descripción General
 
-GroupsApp es una aplicación web orientada a la gestión de comunidades y mensajería en tiempo real. El sistema permite crear grupos, organizar conversaciones mediante canales y mantener comunicación instantánea entre usuarios autenticados.
+`groupsapp-ms` es un sistema de comunicación y gestión de comunidades desarrollado bajo una arquitectura de microservicios. El proyecto integra autenticación, gestión de usuarios, grupos, mensajería en tiempo real, notificaciones asíncronas y manejo de archivos mediante servicios desacoplados que se comunican principalmente utilizando gRPC y eventos con Kafka.
 
-La plataforma combina APIs REST y comunicación WebSocket para ofrecer funcionalidades de administración, consulta de información y mensajería en tiempo real.
+La solución está diseñada para demostrar el funcionamiento completo de un sistema distribuido orientado a chat y colaboración en tiempo real, permitiendo validar flujos end-to-end mediante Docker Compose y despliegues en Kubernetes.
 
 ---
 
 ## 1.2 Problema que Resuelve
 
-En muchas comunidades digitales la comunicación se vuelve desorganizada cuando no existe una plataforma centralizada que permita:
+En muchas plataformas de comunicación los módulos de autenticación, mensajería y administración de usuarios suelen estar fuertemente acoplados dentro de una única aplicación, dificultando:
 
-- Gestionar usuarios y permisos.
-- Organizar conversaciones.
-- Mantener historial de mensajes.
-- Administrar grupos y canales.
-- Controlar accesos y roles.
+- La escalabilidad.
+- El mantenimiento.
+- La evolución independiente de componentes.
+- La comunicación en tiempo real.
+- El procesamiento asíncrono de eventos.
 
-Esto genera pérdida de contexto, dificultades de coordinación y baja trazabilidad en las conversaciones.
-
-GroupsApp busca resolver este problema mediante una plataforma centralizada que integra administración de comunidades y mensajería en tiempo real.
+`groupsapp-ms` resuelve este problema mediante una arquitectura basada en microservicios donde cada servicio tiene una responsabilidad específica y se comunica utilizando gRPC, WebSockets y eventos distribuidos mediante Kafka.
 
 ---
 
 ## 1.3 Objetivo del Proyecto
 
-Desarrollar una plataforma web tipo MVP que permita a usuarios autenticados:
+Desarrollar una plataforma distribuida de comunicación en tiempo real que permita:
 
-- Crear y administrar grupos.
-- Organizar conversaciones por canales.
-- Enviar mensajes grupales y privados.
-- Consultar historial de mensajes.
-- Compartir archivos e imágenes.
-- Gestionar permisos mediante roles.
+- Gestionar usuarios y autenticación.
+- Administrar grupos y canales.
+- Enviar mensajes privados y grupales.
+- Manejar presencia y estados de lectura.
+- Compartir archivos.
+- Procesar eventos asíncronos.
+- Validar comunicación entre microservicios.
 
+---
+
+## 1.4 Público Objetivo
+
+La plataforma está orientada a:
+
+- Equipos de trabajo.
+- Comunidades digitales.
+- Aplicaciones colaborativas.
+- Sistemas de mensajería escalables.
+- Entornos académicos y demostrativos de microservicios.
 
 ---
 
@@ -44,82 +54,147 @@ Desarrollar una plataforma web tipo MVP que permita a usuarios autenticados:
 
 ## 2.1 Arquitectura General
 
-GroupsApp utiliza una arquitectura monolítica modular basada en Django.
+`groupsapp-ms` implementa una arquitectura basada en microservicios.
 
-El sistema combina dos mecanismos principales de comunicación:
+El sistema se compone de múltiples servicios independientes encargados de funcionalidades específicas como autenticación, usuarios, grupos, mensajería y archivos.
 
-### HTTP / REST
+La comunicación entre servicios se realiza principalmente mediante:
+
+- gRPC.
+- Kafka.
+- HTTP REST.
+- WebSocket.
+
+El acceso principal del cliente se realiza a través de un Gateway que centraliza las solicitudes públicas y las distribuye hacia los servicios internos.
+
+---
+
+## 2.2 Diagrama Arquitectónico
+
+```text
+(Inserte aquí el diagrama arquitectónico)
+```
+
+---
+
+## 2.3 Componentes Principales
+
+### Gateway
+
+Servicio principal de entrada al sistema.
+
+Responsabilidades:
+
+- Exponer la API pública.
+- Enrutar solicitudes.
+- Servir recursos HTTP.
+- Realizar proxy de WebSocket y media.
+- Comunicarse con servicios internos vía gRPC.
+
+---
+
+### Auth Service
+
+Responsable de:
+
+- Registro de usuarios.
+- Inicio de sesión.
+- Refresh de tokens.
+- Validación JWT.
+
+---
+
+### Users Service
+
+Responsable de:
+
+- Gestión de perfiles.
+- Búsqueda de usuarios.
+- Manejo de `last_seen`.
+
+---
+
+### Groups Service
+
+Responsable de:
+
+- Gestión de grupos.
+- Gestión de canales.
+- Membresías.
+- Roles de usuario.
+
+---
+
+### Messaging Service
+
+Responsable de:
+
+- Mensajería en tiempo real.
+- Persistencia de mensajes.
+- WebSockets.
+- Presencia de usuarios.
+- Eventos de lectura y escritura.
+
+---
+
+### Files Service
+
+Responsable de:
+
+- Subida de archivos.
+- Gestión de metadatos.
+- Proxy de archivos multimedia.
+
+---
+
+### Notifications Service
+
+Responsable de:
+
+- Consumo de eventos Kafka.
+- Procesamiento de notificaciones.
+- Actualización de presencia y `last_seen`.
+
+---
+
+## 2.4 Comunicación entre Servicios
+
+El sistema utiliza múltiples mecanismos de comunicación:
+
+### gRPC
 
 Utilizado para:
 
-- Gestión de grupos.
-- Administración de usuarios.
-- Consulta de historial.
-- Gestión de canales.
-- Subida de archivos.
+- Comunicación interna entre microservicios.
+- Operaciones del dominio.
+- Consultas distribuidas.
+
+---
+
+### Kafka
+
+Utilizado para:
+
+- Publicación de eventos.
+- Procesamiento asíncrono.
+- Notificaciones distribuidas.
+
+Tópicos utilizados:
+
+- `messages.sent`
+- `messages.read`
+- `presence.changed`
+
+---
 
 ### WebSocket
 
 Utilizado para:
 
-- Mensajería en tiempo real.
+- Chat en tiempo real.
 - Indicadores de escritura.
+- Presencia de usuarios.
 - Estados de lectura.
-- Presencia de usuarios.
-
-El proyecto funciona sobre ASGI mediante Daphne, permitiendo manejar HTTP y WebSocket simultáneamente.
-
----
-
-## 2.2 Diagrama Arquitectónico
-<img width="661" height="850" alt="image" src="https://github.com/user-attachments/assets/007ab469-a3d2-4f0b-9163-1b13ae8bc7e9" />
-
----
-
-## 2.3 Capas del Sistema
-
-### Infraestructura (`config/`)
-
-Encargada de:
-
-- Configuración general del proyecto.
-- Routing.
-- Configuración ASGI.
-- Configuración de Channels.
-
-### API
-
-Encargada de:
-
-- Validación de datos.
-- Serialización.
-- Respuestas JSON.
-- Exposición de endpoints.
-
-### Dominio
-
-Encargada de:
-
-- Reglas de negocio.
-- Servicios.
-- Lógica desacoplada.
-
-### Persistencia
-
-Encargada de:
-
-- Modelos.
-- Relaciones.
-- Gestión de PostgreSQL.
-
-### Tiempo Real
-
-Encargada de:
-
-- Conexiones WebSocket.
-- Difusión de eventos.
-- Estados de mensajes.
-- Presencia de usuarios.
 
 ---
 
@@ -127,303 +202,297 @@ Encargada de:
 
 | Tecnología | Uso |
 |---|---|
-| Django 4.2 | Backend principal |
-| Django REST Framework | API REST |
-| Django Channels 4 | Comunicación WebSocket |
-| Daphne | Servidor ASGI |
+| Python | Lenguaje principal |
+| FastAPI | Gateway |
+| Django | Servicios Auth y Messaging |
+| Django Channels | WebSockets |
+| SQLAlchemy | Persistencia en servicios |
+| gRPC | Comunicación interna |
+| Protocol Buffers | Definición de contratos |
+| Apache Kafka | Eventos distribuidos |
 | PostgreSQL | Base de datos |
-| SimpleJWT | Autenticación JWT |
-| Docker | Contenedorización |
-| Docker Compose | Orquestación local |
-| HTML/CSS/JavaScript | Frontend del MVP |
+| Docker Compose | Ejecución local |
+| Kubernetes | Despliegue |
+| WebSocket | Tiempo real |
 
 ---
 
-# Sección 4. Estructura del Proyecto
+# Sección 4. Estructura General del Proyecto
 
 ```text
-GroupsApp/
+groupsapp-ms/
 │
-├── README.md
-├── DOCUMENTACION.md
-├── groupsapp/
-│   ├── manage.py
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   ├── docker-compose.yml
-│   ├── .env.example
-│   ├── config/
-│   ├── apps/
-│   ├── templates/
-│   └── static/
+├── docker-compose.yml
+├── proto/
+├── scripts/
+├── k8s/
+├── services/
+│   ├── gateway/
+│   ├── auth/
+│   ├── users/
+│   ├── groups/
+│   ├── messaging/
+│   ├── files/
+│   └── notifications/
 ```
 
 ---
 
-## 4.1 Configuración (`config/`)
+## 4.1 `proto/`
 
-### `settings.py`
+Contiene los contratos gRPC definidos mediante Protocol Buffers.
 
-Contiene:
+Archivos `.proto` utilizados para:
 
-- Configuración de PostgreSQL.
-- Configuración JWT.
-- Configuración de Channels.
-- Variables de entorno.
-- Configuración ASGI.
-
-### `urls.py`
-
-Define:
-
-- Rutas web.
-- Endpoints API.
-- Integración de aplicaciones.
-
-### `asgi.py`
-
-Encargado de:
-
-- Configuración ASGI.
-- Integración HTTP y WebSocket.
-- Middleware JWT para WebSocket.
+- Definir servicios.
+- Definir mensajes.
+- Establecer comunicación entre microservicios.
 
 ---
 
-# Sección 5. Módulos del Sistema
+## 4.2 `services/`
 
-## 5.1 `apps/core`
+Contiene todos los microservicios del sistema.
 
-Módulo compartido encargado de centralizar:
-
-- Manejo de errores.
-- Respuestas estándar.
-- Excepciones personalizadas.
-
-Archivos principales:
-
-- `exceptions.py`
-- `exception_handler.py`
-- `responses.py`
+Cada servicio implementa una responsabilidad específica y puede ejecutarse de manera independiente.
 
 ---
 
-## 5.2 `apps/authentication`
+## 4.3 `scripts/`
 
-Responsable de:
+Incluye scripts utilizados para:
 
-- Registro de usuarios.
-- Inicio de sesión.
-- Refresh de tokens.
+- Validaciones end-to-end.
+- Pruebas manuales.
+- Automatización básica.
+
+---
+
+## 4.4 `k8s/`
+
+Contiene manifiestos Kubernetes para despliegue de:
+
+- Servicios.
+- Deployments.
+- StatefulSets.
+- Ingress.
+- Autoscaling.
+
+---
+
+# Sección 5. Servicios del Sistema
+
+## 5.1 Gateway Service
+
+Servicio FastAPI encargado de exponer la API pública.
+
+### Responsabilidades
+
+- Enrutamiento de solicitudes.
+- Comunicación gRPC.
+- Proxy de WebSocket.
+- Proxy de archivos multimedia.
+- Validación de autenticación.
+
+### Puerto principal
+
+```text
+:8000
+```
+
+---
+
+## 5.2 Auth Service
+
+Servicio encargado de autenticación y validación JWT.
+
+### Funcionalidades
+
+- Registro.
+- Login.
+- Refresh.
 - Logout.
+- Validación de tokens.
 
-La autenticación se implementa mediante JWT.
+### Tecnologías
 
-### Endpoints principales
-
-```http
-POST /api/auth/register
-POST /api/auth/login
-POST /api/auth/logout
-POST /api/auth/refresh
-```
+- Django
+- SimpleJWT
+- gRPC
 
 ---
 
-## 5.3 `apps/users`
+## 5.3 Users Service
 
-Responsable de:
+Servicio encargado de usuarios y perfiles.
 
-- Modelo de usuario personalizado.
+### Funcionalidades
+
 - Perfil de usuario.
 - Búsqueda de usuarios.
+- Actualización de `last_seen`.
 
-### Modelo `User`
+### Protocolos
 
-Extiende `AbstractUser` e incluye:
-
-- `avatar`
-- `bio`
-- `last_seen`
-- `created_at`
-
-### Endpoints principales
-
-```http
-GET /api/users/me/
-GET /api/users/search/?q=<texto>
-```
+- REST
+- gRPC
 
 ---
 
-## 5.4 `apps/groups`
+## 5.4 Groups Service
 
-Responsable de:
+Servicio encargado de grupos y canales.
 
-- Gestión de grupos.
+### Funcionalidades
+
+- CRUD de grupos.
+- Gestión de miembros.
+- Gestión de roles.
 - Gestión de canales.
-- Membresías.
-- Roles.
-
-### Modelos principales
-
-#### `Group`
-
-Representa una comunidad.
-
-Campos importantes:
-
-- `owner`
-- `subscription_type`
-- `avatar`
-
-#### `Channel`
-
-Representa un canal dentro de un grupo.
-
-#### `GroupMember`
-
-Relaciona usuarios con grupos y roles.
-
-Roles disponibles:
-
-- `admin`
-- `member`
-
-El owner se gestiona mediante `Group.owner`.
 
 ---
 
-### Reglas de Negocio
+## 5.5 Messaging Service
 
-- El canal `general` se crea automáticamente.
-- El canal `general` no puede eliminarse.
-- Solo administradores pueden gestionar canales.
-- El owner no puede abandonar el grupo.
-- Solo grupos abiertos permiten unión libre.
+Servicio encargado de la comunicación en tiempo real.
 
----
+### Funcionalidades
 
-## 5.5 `apps/chat_messages`
+- WebSockets.
+- Persistencia de mensajes.
+- Eventos de lectura.
+- Typing indicators.
+- Presencia.
 
-Responsable de:
+### Protocolos
 
-- Mensajería.
-- Historial de mensajes.
-- Estados de mensajes.
-- Comunicación WebSocket.
-
-### Tipos de Mensajes
-
-- Grupales.
-- De canal.
-- Privados.
-
-### Estados de Mensajes
-
-- `sent`
-- `delivered`
-- `read`
-
-### Endpoint WebSocket
-
-```text
-ws://<host>/ws/chat/?token=<access_token>
-```
-
-### Eventos WebSocket
-
-- `new_message`
-- `message_delivered`
-- `message_read`
-- `user_typing`
-- `presence_update`
+- WebSocket
+- gRPC
 
 ---
 
-## 5.6 `apps/files`
+## 5.6 Files Service
 
-Responsable de:
+Servicio encargado de archivos multimedia.
 
-- Subida de archivos.
-- Validación de extensiones.
-- Validación de tamaño.
-- Generación de URLs.
+### Funcionalidades
 
----
-
-## 5.7 `apps/frontend`
-
-Responsable de servir la interfaz del MVP.
-
-Templates principales:
-
-- `/auth/login/`
-- `/auth/register/`
-- `/app/`
+- Upload de archivos.
+- Gestión de metadatos.
+- Proxy de archivos.
 
 ---
 
-# Sección 6. Seguridad y Autenticación
+## 5.7 Notifications Service
 
-## 6.1 Autenticación HTTP
+Servicio encargado del procesamiento de eventos asíncronos.
 
-La API utiliza JWT mediante:
+### Funcionalidades
 
-```text
-Authorization: Bearer <token>
-```
-
----
-
-## 6.2 Autenticación WebSocket
-
-La autenticación WebSocket se realiza mediante:
-
-```text
-?token=<access_token>
-```
-
-El middleware `JWTAuthMiddleware` valida el token y asigna el usuario autenticado al `scope`.
+- Consumo de Kafka.
+- Push de notificaciones.
+- Actualización de presencia.
 
 ---
 
-## 6.3 Permisos
+# Sección 6. Requisitos Funcionales
 
-Permisos implementados:
-
-- `IsGroupMember`
-- `IsGroupAdmin`
-- `IsGroupOwner`
-
----
-
-# Sección 7. Modelo de Datos
-
-## 7.1 Entidades Principales
-
-| Entidad | Descripción |
+| ID | Requisito |
 |---|---|
-| User | Usuario del sistema |
-| Group | Comunidad principal |
-| Channel | Canal dentro de un grupo |
-| GroupMember | Relación usuario-grupo |
-| Message | Mensajes del sistema |
-| MessageStatus | Estado del mensaje por usuario |
+| RF-01 | Registro e inicio de sesión |
+| RF-02 | Validación JWT |
+| RF-03 | Gestión de perfiles |
+| RF-04 | Búsqueda de usuarios |
+| RF-05 | CRUD de grupos |
+| RF-06 | Gestión de membresías |
+| RF-07 | Gestión de roles |
+| RF-08 | Gestión de canales |
+| RF-09 | Mensajería WebSocket |
+| RF-10 | Historial de mensajes |
+| RF-11 | Notificaciones asíncronas |
+| RF-12 | Presencia y `last_seen` |
+| RF-13 | Subida de archivos |
 
 ---
 
-## 7.2 Reglas del Dominio
+# Sección 7. Tiempo Real y Eventos
 
-- Un usuario solo puede ver mensajes de grupos a los que pertenece.
-- Los canales pertenecen a grupos.
-- El owner posee permisos especiales.
-- Los estados de mensaje se gestionan individualmente por usuario.
+## 7.1 WebSocket
+
+El sistema implementa comunicación en tiempo real mediante WebSocket autenticado.
+
+### Funcionalidades
+
+- Envío de mensajes.
+- Recepción de mensajes.
+- Typing indicators.
+- Presencia.
+- Read receipts.
 
 ---
 
-# Sección 8. Conclusión
+## 7.2 Eventos Kafka
 
-GroupsApp es una plataforma orientada a la gestión de comunidades y mensajería en tiempo real que integra APIs REST y comunicación WebSocket dentro de una arquitectura modular basada en Django.
+Messaging publica eventos hacia Kafka para desacoplar el procesamiento de notificaciones.
 
-El sistema implementa funcionalidades de autenticación, administración de grupos, canales, mensajería y control de permisos, permitiendo mantener conversaciones organizadas y seguras dentro de diferentes tipos de comunidades digitales.La estructura modular del proyecto facilita la separación de responsabilidades y permite mantener una arquitectura clara para el desarrollo y mantenimiento de la aplicación.
+### Eventos utilizados
+
+```text
+messages.sent
+messages.read
+presence.changed
+```
+
+---
+
+# Sección 8. Infraestructura y Despliegue
+
+## 8.1 Docker Compose
+
+La ejecución local utiliza Docker Compose para levantar:
+
+- PostgreSQL.
+- Kafka.
+- Zookeeper.
+- Gateway.
+- Auth.
+- Users.
+- Groups.
+- Messaging.
+- Files.
+- Notifications.
+
+---
+
+## 8.2 Kubernetes
+
+El proyecto incluye manifiestos Kubernetes para despliegue de:
+
+- Servicios.
+- Deployments.
+- StatefulSets.
+- Ingress.
+- HPA (Horizontal Pod Autoscaler).
+
+---
+
+# Sección 9. Modelo del Dominio
+
+| Entidad | Responsabilidad |
+|---|---|
+| Usuario | Identidad y perfil |
+| Grupo | Comunidad principal |
+| Canal | Espacio de conversación |
+| Mensaje | Comunicación entre usuarios |
+| Archivo | Recursos multimedia |
+| Evento | Comunicación asíncrona |
+
+---
+
+# Sección 10. Conclusión
+
+`groupsapp-ms` implementa una arquitectura distribuida orientada a mensajería y colaboración en tiempo real mediante microservicios desacoplados.
+
+El sistema integra autenticación JWT, comunicación gRPC, eventos distribuidos con Kafka y WebSockets para construir una plataforma capaz de manejar grupos, usuarios, mensajes y notificaciones en tiempo real.
+
+La separación por servicios permite mantener responsabilidades claras dentro de la arquitectura, facilitando la comunicación interna, la organización del sistema y la validación completa de flujos end-to-end en entornos locales y distribuidos.
