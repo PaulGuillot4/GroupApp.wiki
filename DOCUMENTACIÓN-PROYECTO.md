@@ -38,18 +38,6 @@ Desarrollar una plataforma distribuida de comunicación en tiempo real que permi
 
 ---
 
-## 1.4 Público Objetivo
-
-La plataforma está orientada a:
-
-- Equipos de trabajo.
-- Comunidades digitales.
-- Aplicaciones colaborativas.
-- Sistemas de mensajería escalables.
-- Entornos académicos y demostrativos de microservicios.
-
----
-
 # Sección 2. Arquitectura del Sistema
 
 ## 2.1 Arquitectura General
