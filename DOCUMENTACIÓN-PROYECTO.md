@@ -37,6 +37,7 @@ Desarrollar una plataforma web tipo MVP que permita a usuarios autenticados:
 - Compartir archivos e imágenes.
 - Gestionar permisos mediante roles.
 
+
 ---
 
 # Sección 2. Arquitectura del Sistema
