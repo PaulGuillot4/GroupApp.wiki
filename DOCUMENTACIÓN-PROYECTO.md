@@ -483,6 +483,4 @@ El proyecto incluye manifiestos Kubernetes para despliegue de:
 
 `groupsapp-ms` implementa una arquitectura distribuida orientada a mensajería y colaboración en tiempo real mediante microservicios desacoplados.
 
-El sistema integra autenticación JWT, comunicación gRPC, eventos distribuidos con Kafka y WebSockets para construir una plataforma capaz de manejar grupos, usuarios, mensajes y notificaciones en tiempo real.
-
-La separación por servicios permite mantener responsabilidades claras dentro de la arquitectura, facilitando la comunicación interna, la organización del sistema y la validación completa de flujos end-to-end en entornos locales y distribuidos.
+El sistema integra autenticación JWT, comunicación gRPC, eventos distribuidos con Kafka y WebSockets para construir una plataforma capaz de manejar grupos, usuarios, mensajes y notificaciones en tiempo real. La separación por servicios permite mantener responsabilidades claras dentro de la arquitectura, facilitando la comunicación interna, la organización del sistema y la validación completa de flujos end-to-end en entornos locales y distribuidos.
