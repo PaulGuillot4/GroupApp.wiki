@@ -84,9 +84,7 @@ El proyecto funciona sobre ASGI mediante Daphne, permitiendo manejar HTTP y WebS
 
 ## 2.2 Diagrama Arquitectónico
 
-```text
-(Inserte aquí el diagrama arquitectónico)
-```
+<img width="661" height="850" alt="image" src="https://github.com/user-attachments/assets/9abd45c9-1908-49de-923b-8d2bcba70f42" />
 
 ---
 
