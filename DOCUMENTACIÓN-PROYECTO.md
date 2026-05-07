@@ -1,8 +1,8 @@
 # Documentación del Proyecto – GroupsApp
 
-## 1. Introducción
+# Sección 1. Introducción
 
-### 1.1 Descripción General
+## 1.1 Descripción General
 
 GroupsApp es una aplicación web orientada a la gestión de comunidades y mensajería en tiempo real. El sistema permite crear grupos, organizar conversaciones mediante canales y mantener comunicación instantánea entre usuarios autenticados.
 
@@ -10,7 +10,7 @@ La plataforma combina APIs REST y comunicación WebSocket para ofrecer funcional
 
 ---
 
-### 1.2 Problema que Resuelve
+## 1.2 Problema que Resuelve
 
 En muchas comunidades digitales la comunicación se vuelve desorganizada cuando no existe una plataforma centralizada que permita:
 
@@ -26,7 +26,7 @@ GroupsApp busca resolver este problema mediante una plataforma centralizada que 
 
 ---
 
-### 1.3 Objetivo del Proyecto
+## 1.3 Objetivo del Proyecto
 
 Desarrollar una plataforma web tipo MVP que permita a usuarios autenticados:
 
@@ -39,19 +39,7 @@ Desarrollar una plataforma web tipo MVP que permita a usuarios autenticados:
 
 ---
 
-### 1.4 Público Objetivo
-
-La aplicación está orientada a:
-
-- Equipos de trabajo.
-- Estudiantes.
-- Comunidades digitales.
-- Organizaciones pequeñas.
-- Grupos que requieran comunicación organizada.
-
----
-
-# 2. Arquitectura del Sistema
+# Sección 2. Arquitectura del Sistema
 
 ## 2.1 Arquitectura General
 
@@ -84,7 +72,9 @@ El proyecto funciona sobre ASGI mediante Daphne, permitiendo manejar HTTP y WebS
 
 ## 2.2 Diagrama Arquitectónico
 
-<img width="661" height="850" alt="image" src="https://github.com/user-attachments/assets/9abd45c9-1908-49de-923b-8d2bcba70f42" />
+```text
+(Inserte aquí el diagrama arquitectónico)
+```
 
 ---
 
@@ -135,7 +125,7 @@ Encargada de:
 
 ---
 
-# 3. Stack Tecnológico
+# Sección 3. Stack Tecnológico
 
 | Tecnología | Uso |
 |---|---|
@@ -151,7 +141,7 @@ Encargada de:
 
 ---
 
-# 4. Estructura del Proyecto
+# Sección 4. Estructura del Proyecto
 
 ```text
 GroupsApp/
@@ -202,7 +192,7 @@ Encargado de:
 
 ---
 
-# 5. Módulos del Sistema
+# Sección 5. Módulos del Sistema
 
 ## 5.1 `apps/core`
 
@@ -316,38 +306,6 @@ El owner se gestiona mediante `Group.owner`.
 
 ---
 
-### Endpoints principales
-
-```http
-GET    /api/groups/
-POST   /api/groups/
-GET    /api/groups/<group_id>/
-PUT    /api/groups/<group_id>/
-DELETE /api/groups/<group_id>/
-```
-
-### Membresías
-
-```http
-POST   /api/groups/<group_id>/join/
-POST   /api/groups/<group_id>/leave/
-GET    /api/groups/<group_id>/members/
-POST   /api/groups/<group_id>/members/
-DELETE /api/groups/<group_id>/members/<user_id>/
-PUT    /api/groups/<group_id>/members/<user_id>/role/
-```
-
-### Canales
-
-```http
-GET    /api/groups/<group_id>/channels/
-POST   /api/groups/<group_id>/channels/
-PUT    /api/groups/<group_id>/channels/<channel_id>/
-DELETE /api/groups/<group_id>/channels/<channel_id>/
-```
-
----
-
 ## 5.5 `apps/chat_messages`
 
 Responsable de:
@@ -357,77 +315,31 @@ Responsable de:
 - Estados de mensajes.
 - Comunicación WebSocket.
 
----
-
-### Modelos principales
-
-#### `Message`
-
-Representa mensajes:
+### Tipos de Mensajes
 
 - Grupales.
 - De canal.
 - Privados.
 
-Tipos soportados:
-
-- Texto.
-- Archivo.
-- Imagen.
-
-#### `MessageStatus`
-
-Gestiona estados por usuario:
+### Estados de Mensajes
 
 - `sent`
 - `delivered`
 - `read`
 
----
-
-### Historial de Mensajes
-
-El sistema implementa endpoints paginados para:
-
-- Mensajes grupales.
-- Mensajes de canales.
-- Conversaciones privadas.
-
----
-
-### WebSocket
-
-#### Endpoint
+### Endpoint WebSocket
 
 ```text
 ws://<host>/ws/chat/?token=<access_token>
 ```
 
-#### Acciones Cliente → Servidor
-
-- `join_room`
-- `send_message`
-- `typing`
-- `mark_as_read`
-- `set_presence`
-
-#### Eventos Servidor → Cliente
+### Eventos WebSocket
 
 - `new_message`
 - `message_delivered`
 - `message_read`
 - `user_typing`
 - `presence_update`
-
----
-
-### Salas WebSocket
-
-```text
-group_<uuid>
-channel_<uuid>
-private_<uid1>_<uid2>
-```
 
 ---
 
@@ -440,41 +352,21 @@ Responsable de:
 - Validación de tamaño.
 - Generación de URLs.
 
-Los archivos se almacenan en:
-
-```text
-media/chat_images/
-media/chat_files/
-```
-
-### Endpoint principal
-
-```http
-POST /api/files/upload/
-```
-
 ---
 
 ## 5.7 `apps/frontend`
 
 Responsable de servir la interfaz del MVP.
 
-### Templates principales
+Templates principales:
 
-```text
-/auth/login/
-/auth/register/
-/app/
-```
-
-### Archivos importantes
-
-- `chat.js`
-- Archivos CSS del chat.
+- `/auth/login/`
+- `/auth/register/`
+- `/app/`
 
 ---
 
-# 6. Seguridad y Autenticación
+# Sección 6. Seguridad y Autenticación
 
 ## 6.1 Autenticación HTTP
 
@@ -508,9 +400,9 @@ Permisos implementados:
 
 ---
 
-# 7. Modelo de Datos
+# Sección 7. Modelo de Datos
 
-## Entidades Principales
+## 7.1 Entidades Principales
 
 | Entidad | Descripción |
 |---|---|
@@ -523,9 +415,19 @@ Permisos implementados:
 
 ---
 
-## Reglas del Dominio
+## 7.2 Reglas del Dominio
 
 - Un usuario solo puede ver mensajes de grupos a los que pertenece.
 - Los canales pertenecen a grupos.
 - El owner posee permisos especiales.
 - Los estados de mensaje se gestionan individualmente por usuario.
+
+---
+
+# Sección 8. Conclusión
+
+GroupsApp es una plataforma orientada a la gestión de comunidades y mensajería en tiempo real que integra APIs REST y comunicación WebSocket dentro de una arquitectura modular basada en Django.
+
+El sistema implementa funcionalidades de autenticación, administración de grupos, canales, mensajería y control de permisos, permitiendo mantener conversaciones organizadas y seguras dentro de diferentes tipos de comunidades digitales.
+
+La estructura modular del proyecto facilita la separación de responsabilidades y permite mantener una arquitectura clara para el desarrollo y mantenimiento de la aplicación.
