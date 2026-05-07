@@ -426,6 +426,4 @@ Permisos implementados:
 
 GroupsApp es una plataforma orientada a la gestión de comunidades y mensajería en tiempo real que integra APIs REST y comunicación WebSocket dentro de una arquitectura modular basada en Django.
 
-El sistema implementa funcionalidades de autenticación, administración de grupos, canales, mensajería y control de permisos, permitiendo mantener conversaciones organizadas y seguras dentro de diferentes tipos de comunidades digitales.
-
-La estructura modular del proyecto facilita la separación de responsabilidades y permite mantener una arquitectura clara para el desarrollo y mantenimiento de la aplicación.
+El sistema implementa funcionalidades de autenticación, administración de grupos, canales, mensajería y control de permisos, permitiendo mantener conversaciones organizadas y seguras dentro de diferentes tipos de comunidades digitales.La estructura modular del proyecto facilita la separación de responsabilidades y permite mantener una arquitectura clara para el desarrollo y mantenimiento de la aplicación.
