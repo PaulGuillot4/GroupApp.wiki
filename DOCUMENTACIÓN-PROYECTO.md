@@ -61,7 +61,7 @@ El acceso principal del cliente se realiza a través de un Gateway que centraliz
 
 ## 2.2 Diagrama Arquitectónico
 
-<img width="1887" height="817" alt="image" src="https://github.com/user-attachments/assets/200ed870-d5ed-4c3b-ab5f-0ae2a79fbaea" />
+<img width="1175" height="1006" alt="WhatsApp Image 2026-05-07 at 9 20 32 PM" src="https://github.com/user-attachments/assets/e0d3c1b9-b87d-4670-865a-50ba49383b5a" />
 
 ---
 
